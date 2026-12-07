@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>QR self-test</title>
+<script src="../app/qr.js"></script>
+<pre id="out">running…</pre>
+<script>
+(async () => {
+  const out = document.getElementById('out');
+  if (!('BarcodeDetector' in window)) { out.textContent = 'NO_BARCODE_DETECTOR'; return; }
+  const det = new BarcodeDetector({ formats: ['qr_code'] });
+  const lens = [1, 14, 30, 80, 120, 180, 250, 330, 420, 520, 640, 780, 950, 1150, 1400, 1700, 2000, 2300];
+  const lines = []; let fails = 0;
+  const mk = n => { let s = 'https://x.io/#t='; const a = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'; let i = 0; while (s.length < n) s += a[(i++ * 7919) % a.length]; return s.slice(0, n); };
+  const texts = lens.map(mk).concat(['Golden ticket for Zoé 💛 ❤️ ⭐ 🍴 — dîner vendredi']);
+  for (const t of texts) {
+    const qr = GoldenQR.encode(t);
+    const scale = Math.max(3, Math.floor(1200 / (qr.size + 8)));
+    const c = document.createElement('canvas'); c.width = c.height = (qr.size + 8) * scale;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+    qr.modules.forEach((row, y) => row.forEach((d, x) => d && g.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale)));
+    let got = null; try { const r = await det.detect(c); got = r[0] && r[0].rawValue; } catch (e) { got = 'ERR ' + e.message; }
+    const ok = got === t; if (!ok) fails++;
+    lines.push(`${ok ? 'OK  ' : 'FAIL'} v${qr.version} ${qr.ecl} mask${qr.mask} bytes=${new TextEncoder().encode(t).length}`);
+  }
+  lines.push(fails ? `${fails} FAILED` : 'ALL PASS');
+  out.textContent = lines.join('\n');
+})();
+</script>

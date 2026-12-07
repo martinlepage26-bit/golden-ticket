@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43221a"/>
+      <stop offset="1" stop-color="#241210"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".18" r=".7">
+      <stop offset="0" stop-color="#c8234e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c8234e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe7a3"/>
+      <stop offset=".25" stop-color="#e5bb52"/>
+      <stop offset=".45" stop-color="#fdf0bf"/>
+      <stop offset=".7" stop-color="#d9a640"/>
+      <stop offset="1" stop-color="#b98428"/>
+    </linearGradient>
+    <radialGradient id="medal" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#e2667f"/>
+      <stop offset=".6" stop-color="#c8234e"/>
+      <stop offset="1" stop-color="#7e1633"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(256 262) rotate(-8)">
+    <path d="M-93 -165H93A22 22 0 0 0 115 -143V79A16 16 0 0 0 115 111V143A22 22 0 0 0 93 165H-93A22 22 0 0 0 -115 143V111A16 16 0 0 0 -115 79V-143A22 22 0 0 0 -93 -165Z" fill="#000" opacity=".35" transform="translate(6 14)"/>
+    <path d="M-93 -165H93A22 22 0 0 0 115 -143V79A16 16 0 0 0 115 111V143A22 22 0 0 0 93 165H-93A22 22 0 0 0 -115 143V111A16 16 0 0 0 -115 79V-143A22 22 0 0 0 -93 -165Z" fill="url(#gold)"/>
+    <rect x="-99" y="-149" width="198" height="226" rx="8" fill="none" stroke="#4a2f08" stroke-opacity=".5" stroke-width="3"/>
+    <line x1="-97" y1="95" x2="97" y2="95" stroke="#4a2f08" stroke-opacity=".5" stroke-width="3.5" stroke-dasharray="9 7"/>
+    <line x1="-52" y1="-118" x2="52" y2="-118" stroke="#4a2f08" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="-38" r="54" fill="#f6dc8a"/>
+    <circle cx="0" cy="-38" r="47" fill="url(#medal)"/>
+    <circle cx="0" cy="-38" r="58" fill="none" stroke="#4a2f08" stroke-opacity=".5" stroke-width="2.5"/>
+    <path transform="translate(0 -37) scale(3.3) translate(-12 -12.4)" fill="#fbedd0" d="M12 20.6s-7.6-4.7-9.4-9.6C1.4 7.7 3.6 4.3 7 4.3c2.1 0 3.8 1.2 5 3 1.2-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.4 6.7-1.8 4.9-9.4 9.6-9.4 9.6z"/>
+    <line x1="-60" y1="44" x2="60" y2="44" stroke="#4a2f08" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+    <line x1="-36" y1="64" x2="36" y2="64" stroke="#4a2f08" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+    <line x1="-80" y1="130" x2="-40" y2="130" stroke="#4a2f08" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+    <line x1="40" y1="130" x2="80" y2="130" stroke="#4a2f08" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
