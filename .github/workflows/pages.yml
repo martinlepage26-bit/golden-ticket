@@ -1,8 +1,6 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (manual; the live site is on Cloudflare Pages)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

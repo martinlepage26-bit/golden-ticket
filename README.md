@@ -37,12 +37,14 @@ so for phones, deploy it.
 
 ## Deploy
 
-Live at **https://martinlepage26-bit.github.io/golden-ticket/**.
+Live at **https://golden-ticket-qcq.pages.dev/** (Cloudflare Pages, project `golden-ticket`).
 
-`app/` is a plain static site. `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to
-`main`. The first time, run `bash tools/deploy-pages.sh`: it creates the public repo
-`martinlepage26-bit/golden-ticket`, pushes, turns on Pages and waits for the deploy (needs `gh` signed in).
-`og:image` and `og:url` in `app/index.html` point at that address; change them if you host it elsewhere.
+`app/` is a plain static site. To publish changes, run `bash tools/deploy-cloudflare.sh` (signs in to
+Cloudflare with wrangler if needed). `og:image` and `og:url` in `app/index.html` point at that address;
+change them if you host it elsewhere.
+
+`.github/workflows/pages.yml` can also publish to GitHub Pages
+(`https://martinlepage26-bit.github.io/golden-ticket/`), but only when started by hand from the Actions tab.
 
 ## Files
 
@@ -50,5 +52,6 @@ Live at **https://martinlepage26-bit.github.io/golden-ticket/**.
 - `app/qr.js` — self-contained QR code generator (no network, no dependencies)
 - `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` — install-to-home-screen and offline support
 - `tools/qr-browser-test.html` — decodes generated QR codes (versions 1–40) with the browser's barcode reader
-- `tools/deploy-pages.sh`, `.github/workflows/pages.yml` — publish to GitHub Pages
+- `tools/deploy-cloudflare.sh` — publish to Cloudflare Pages
+- `tools/deploy-pages.sh`, `.github/workflows/pages.yml` — first-time GitHub setup and optional GitHub Pages publish
 - `tools/render-assets.html`, `tools/icon-src/` — regenerate icons and the link-preview image (via the dev server)
